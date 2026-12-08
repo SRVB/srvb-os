@@ -1,0 +1,14 @@
+{
+  "media_name": "SRVB_LIVE",
+  "size": "30G",
+  "default_boot": "srvb",
+  "bootable_environments": [
+    {
+      "id": "srvb",
+      "image": "ghcr.io/srvb/srvb-os:latest",
+      "title": "SRVB OS Live",
+      "modes": ["live"],
+      "live_customize": ["live-customize.sh"]
+    }
+  ]
+}

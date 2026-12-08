@@ -1,0 +1,73 @@
+---
+name: Build experimental live ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Maximize build space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+        with:
+          remove-codeql: true
+
+      - name: Checkout Tacklebox
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: tuna-os/tacklebox
+          ref: 941c435bce6b110ab9d200a2317ac120ba7cadfd
+          path: tacklebox-src
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tacklebox-src/go.mod
+          cache: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xorriso mtools squashfs-tools dosfstools \
+            systemd-boot systemd-boot-efi gdisk podman
+
+      - name: Build Tacklebox
+        working-directory: tacklebox-src
+        run: go build -o ../tacklebox ./cmd/tacklebox
+
+      - name: Build live ISO
+        run: |
+          sudo mkdir -p /mnt/tbx
+          sudo env TBOX_FLATPAK_PREINSTALL=0 \
+            ./tacklebox build disk_config/live-iso.json \
+            --iso /mnt/tbx/srvb-os-live.iso -b /mnt/tbx
+
+      - name: Verify live ISO
+        run: |
+          sudo ./tacklebox verify /mnt/tbx/srvb-os-live.iso
+          cd /mnt/tbx
+          sha256sum srvb-os-live.iso > SHA256SUMS
+
+      - name: Upload live ISO
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: srvb-os-live
+          path: |
+            /mnt/tbx/srvb-os-live.iso
+            /mnt/tbx/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
