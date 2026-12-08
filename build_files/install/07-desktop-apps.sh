@@ -21,7 +21,7 @@ dnf install -y \
 	vkBasalt.i686 \
 	vulkan-tools \
 	vulkan-loader.i686 \
-	ghostty \
+	kitty \
 	luciole-nightly
 
 # Install Starship

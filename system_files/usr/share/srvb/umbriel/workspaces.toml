@@ -1,0 +1,15 @@
+# Workspaces
+# Default binds use positional `--index` slots on the current output (for dynamic workspaces).
+# For global named workspaces (e.g. `workspaces = ["1", "2"]` or `[[workspace]]`), drop `--index`:
+#   "Mod+1" = "workspace-switch 1"            # jump to named workspace "1" on whichever output holds it
+#   "Mod+1" = "workspace-switch 1 --create"   # or create "1" on demand if not declared
+#   "Mod+Ctrl+1" = "workspace-switch 1 --pull" # move "1" onto this output, wherever it is
+# Move the whole workspace, retaining its name, layout, and windows.
+# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
+# Return a moved workspace (or all moved workspaces) to its home output.
+# "Mod+Ctrl+H" = "workspace-return-home"
+# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
+# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
+# "Mod+Ctrl+3" = "workspace-swap --index 3"
