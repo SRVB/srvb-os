@@ -26,10 +26,17 @@ awk '
   }
   !skip { print }
 ' /etc/greetd/config.toml > "$config"
-printf '\n[initial_session]\nuser = "liveuser"\ncommand = "%s"\n' "$session" >> "$config"
+printf '\n[initial_session]\nuser = "liveuser"\ncommand = "env WLR_RENDERER_ALLOW_SOFTWARE=1 %s"\n' "$session" >> "$config"
 chmod --reference=/etc/greetd/config.toml "$config"
 mv "$config" /etc/greetd/config.toml
 trap - EXIT
+
+# The live ISO often runs in VMs without a GPU; allow wlroots/scenefx to fall
+# back to software rendering for greetd and all sessions it spawns.
+mkdir -p /etc/systemd/system/greetd.service.d
+printf '[Service]\nEnvironment=WLR_RENDERER_ALLOW_SOFTWARE=1\n' > /etc/systemd/system/greetd.service.d/10-live-software-rendering.conf
+grep -q '^WLR_RENDERER_ALLOW_SOFTWARE=' /etc/environment 2>/dev/null ||
+  printf 'WLR_RENDERER_ALLOW_SOFTWARE=1\n' >> /etc/environment
 
 if test -f /usr/lib/systemd/system/gdm.service; then
   systemctl disable gdm.service
