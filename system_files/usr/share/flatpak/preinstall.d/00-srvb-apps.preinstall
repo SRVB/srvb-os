@@ -66,14 +66,6 @@ IsRuntime=false
 Branch=stable
 IsRuntime=false
 
-[Flatpak Preinstall com.mattjakeman.ExtensionManager]
-Branch=stable
-IsRuntime=false
-
-[Flatpak Preinstall com.ranfdev.DistroShelf]
-Branch=stable
-IsRuntime=false
-
 [Flatpak Preinstall net.lutris.Lutris]
 Branch=stable
 IsRuntime=false

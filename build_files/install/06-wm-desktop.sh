@@ -8,5 +8,4 @@ dnf5 install -y \
 	umbriel-nightly \
 	noctalia
 
-systemctl enable gdm.service
 systemctl set-default graphical.target
