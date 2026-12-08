@@ -5,8 +5,10 @@ COPY system_files /system_files
 
 # Base Image
 FROM quay.io/fedora/fedora-bootc:latest
+ARG GPU=AMD
 
 # MODIFICATIONS
+
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     cp -avf /ctx/system_files/. /
 
@@ -14,53 +16,47 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/01-setup-repos.sh
+    "/ctx/install/01-setup-repos.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/02-base-packages.sh
+    "/ctx/install/02-base-packages.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
-    /ctx/install/03-ogc-kernel.sh
-
-RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache \
-    --mount=type=cache,dst=/var/log \
-    --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/04-nvidia.sh
+    "/ctx/install/03-ogc-kernel.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/05-fonts.sh
+    "/ctx/install/04-gpu.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/06-wm-desktop.sh
+    "/ctx/install/05-fonts.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/07-desktop-apps.sh
+    "/ctx/install/06-wm-desktop.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/install/08-initramfs.sh
+    "/ctx/install/07-desktop-apps.sh"
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
-    /ctx/install/99-cleanup.sh
+    "/ctx/install/99-cleanup.sh"
 
 # LINTING
 RUN bootc container lint

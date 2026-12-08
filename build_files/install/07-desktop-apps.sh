@@ -14,8 +14,6 @@ dnf install -y \
 	gstreamer1-vaapi \
 	mangohud \
 	mangohud.i686 \
-	mesa-dri-drivers.i686 \
-	mesa-vulkan-drivers.i686 \
 	openxr \
 	gamescope \
 	unzip \
