@@ -18,10 +18,12 @@ Die Live-Sitzung ist temporär; Änderungen gehen beim Herunterfahren verloren.
 
 Vor der Verwendung auf Hardware das ISO in einer UEFI-VM testen:
 
-1. Das Artefakt herunterladen und mit `sha256sum -c SHA256SUMS` prüfen.
-2. Das ISO mit UEFI-Firmware in einer VM starten und prüfen, ob `liveuser`
+1. Nach Änderungen am Image zunächst den Workflow **Build container image**
+   erfolgreich abschließen lassen; erst danach das Live-ISO bauen.
+2. Das Artefakt herunterladen und mit `sha256sum -c SHA256SUMS` prüfen.
+3. Das ISO mit UEFI-Firmware in einer VM starten und prüfen, ob `liveuser`
    automatisch in Umbriel/Noctalia angemeldet wird.
-3. Netzwerkverbindung und `systemctl is-enabled srvb-flatpak-preinstall.service`
+4. Netzwerkverbindung und `systemctl is-enabled srvb-flatpak-preinstall.service`
    prüfen; der Dienst muss `masked` melden. Er bleibt im normalen Image aktiviert.
 
 Das ISO ist experimentell; Secure Boot und der grafische Autologin sind nicht
