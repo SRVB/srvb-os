@@ -8,4 +8,5 @@ dnf5 install -y \
 	umbriel-nightly \
 	noctalia
 
+systemctl enable --force greetd.service
 systemctl set-default graphical.target

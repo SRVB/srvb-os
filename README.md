@@ -8,6 +8,8 @@
   Ein vorkonfiguriertes Fedora-bootc-Image mit Umbriel / Noctalia.
 </p>
 
+Das Image verwendet greetd mit dem Noctalia Greeter als grafischen Login.
+
 ## Experimentelles Live-ISO
 
 Der manuell gestartete GitHub-Actions-Workflow **Build experimental live ISO**
@@ -22,7 +24,8 @@ Vor der Verwendung auf Hardware das ISO in einer UEFI-VM testen:
    erfolgreich abschließen lassen; erst danach das Live-ISO bauen.
 2. Das Artefakt herunterladen und mit `sha256sum -c SHA256SUMS` prüfen.
 3. Das ISO mit UEFI-Firmware in einer VM starten und prüfen, ob `liveuser`
-   automatisch in Umbriel/Noctalia angemeldet wird.
+   automatisch in Umbriel/Noctalia angemeldet wird. Nach dem Abmelden soll
+   der Noctalia Greeter erscheinen.
 4. Netzwerkverbindung und `systemctl is-enabled srvb-flatpak-preinstall.service`
    prüfen; der Dienst muss `masked` melden. Er bleibt im normalen Image aktiviert.
 
