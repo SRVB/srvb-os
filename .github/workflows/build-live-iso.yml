@@ -50,10 +50,11 @@ jobs:
 
       - name: Build live ISO
         run: |
-          sudo mkdir -p /mnt/tbx
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/tbx
           sudo env TBOX_FLATPAK_PREINSTALL=0 \
             ./tacklebox build disk_config/live-iso.json \
             --iso /mnt/tbx/srvb-os-live.iso -b /mnt/tbx
+          sudo chown "$(id -u):$(id -g)" /mnt/tbx/srvb-os-live.iso
 
       - name: Verify live ISO
         run: |
