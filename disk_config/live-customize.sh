@@ -1,20 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if test -f /etc/environment.d/60-local-bin.conf; then
-  status=0
-  # Match the unexpanded value written by the old image configuration.
-  # shellcheck disable=SC2016
-  grep -Fxq 'PATH=${HOME}/.local/bin:${PATH}' /etc/environment.d/60-local-bin.conf || status=$?
-  if (( status == 0 )); then
-    echo "The image contains the broken PAM PATH configuration; rebuild and publish the image before building the live ISO" >&2
-    exit 1
-  elif (( status != 1 )); then
-    echo "Could not check the image's PAM PATH configuration" >&2
-    exit "$status"
-  fi
-fi
-
 session=$(command -v start-umbriel) || {
   echo "start-umbriel is missing from the image" >&2
   exit 1
