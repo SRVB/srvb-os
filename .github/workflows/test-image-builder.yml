@@ -1,0 +1,30 @@
+---
+name: Test image-builder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Maximize build space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+        with:
+          remove-codeql: true
+
+      - name: Prepare image reference
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}:latest
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+
+      - name: Test qcow2 build
+        uses: osbuild/image-builder-action@a56f95dd77327e604a4f4d9fc06a9641313fda36
+        with:
+          bootc_ref: ${{ env.IMAGE }}
+          bootc_default_fs: btrfs
+          image_type: qcow2
