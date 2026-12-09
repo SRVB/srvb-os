@@ -8,5 +8,3 @@
   Ein vorkonfiguriertes Fedora-bootc-Image mit Umbriel / Noctalia.
 </p>
 
-Das Image verwendet greetd mit dem Noctalia Greeter als grafischen Login.
-
