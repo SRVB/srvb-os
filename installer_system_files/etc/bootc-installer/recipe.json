@@ -18,6 +18,7 @@
   ],
   "steps": {
     "welcome": { "template": "welcome", "protected": true },
+    "keyboard": { "template": "keyboard", "protected": true },
     "conn-check": { "template": "conn-check", "protected": true },
     "disk": { "template": "disk" },
     "encryption": { "template": "encryption" },

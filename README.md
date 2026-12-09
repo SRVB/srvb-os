@@ -24,6 +24,12 @@ ist erforderlich. Bei jedem ISO-Bau wird das GTK-Frontend aus dem neuesten
 veröffentlichten Tuna-Release geladen, anhand der SHA-256-Prüfsumme aus den
 Release-Metadaten geprüft und nur im Live-ISO installiert.
 Der Installer legt einen neuen Benutzer an und kopiert keine Live-Flatpaks ins Ziel.
+Nach der Begrüßung fragt er das Tastaturlayout einschließlich Variante ab,
+bevor Verschlüsselungs- oder Benutzerpasswörter eingegeben werden.
+Die Auswahl wird im installierten System übernommen. Die zusätzliche Umschaltung
+der laufenden Umbriel-Live-Sitzung ist noch nicht angebunden: Der GTK-Installer
+ändert dort derzeit nur GNOME-GSettings. Vor Passworteingaben das tatsächlich
+aktive Layout im Testfeld prüfen; bei abweichendem Layout nicht fortfahren.
 Der Ziel-Boot-Stack bleibt GRUB/OSTree; natives Composefs/systemd-boot ist noch
 nicht im SRVB-Image eingerichtet.
 
@@ -32,6 +38,17 @@ Zielstruktur (`etc/`, `usr/` usw.), analog zu `system_files/` für das normale I
 Der Live-ISO-Workflow kopiert den Ordner vor dem Bau nach `disk_config/`, damit
 Tacklebox ihn zusammen mit dem Customize-Skript einbindet. Das Skript übernimmt
 den gesamten Inhalt mit `cp -avf installer_system_files/. /` ins Live-System.
+
+Nur im Live-ISO sind `bootloader-update.service`,
+`ublue-os-media-automount.service` und `srvb-flatpak-preinstall.service` maskiert.
+Insbesondere werden interne Partitionen dort nicht durch den Automount-Dienst
+automatisch schreibbar eingehängt. Das normale Image bleibt unverändert.
+`liveuser` darf über die Gruppe `systemd-journal` die Systemjournale lesen,
+erhält dadurch aber keine sudo-Rechte:
+
+```bash
+journalctl -b -u bootloader-update.service -u ublue-os-media-automount.service --no-pager
+```
 
 **Achtung: Die Installation löscht den ausgewählten Datenträger.**
 Zunächst ausschließlich in einer UEFI-VM mit einem separaten, leeren
@@ -46,8 +63,10 @@ Vor der Verwendung auf Hardware das ISO in einer UEFI-VM testen:
 3. Das ISO mit UEFI-Firmware in einer VM starten und prüfen, ob `liveuser`
    automatisch in Umbriel/Noctalia angemeldet wird. Nach dem Abmelden soll
    der Noctalia Greeter erscheinen.
-4. Netzwerkverbindung und `systemctl is-enabled srvb-flatpak-preinstall.service`
-   prüfen; der Dienst muss `masked` melden. Er bleibt im normalen Image aktiviert.
+4. Netzwerkverbindung prüfen. `systemctl is-enabled bootloader-update.service
+   ublue-os-media-automount.service srvb-flatpak-preinstall.service` muss für
+   alle drei Dienste `masked` melden. Auch den Journalzugriff ohne sudo prüfen.
+   Diese Anpassungen dürfen nicht ins installierte Zielsystem übernommen werden.
 
 Das ISO ist experimentell; Secure Boot und der grafische Autologin sind nicht
 garantiert. Der passwortlose Live-Benutzer ist nur für diese temporäre Sitzung

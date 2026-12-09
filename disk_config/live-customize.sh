@@ -9,6 +9,7 @@ getent passwd liveuser >/dev/null || {
 	echo "Tacklebox did not create liveuser" >&2
 	exit 1
 }
+usermod -aG systemd-journal liveuser
 
 test -f /etc/greetd/config.toml || {
 	echo "greetd configuration is missing from the image" >&2
@@ -36,4 +37,7 @@ systemctl enable --force greetd.service
 ln -sfn /usr/lib/systemd/system/greetd.service /etc/systemd/system/display-manager.service
 systemctl set-default graphical.target
 systemctl enable NetworkManager.service
-systemctl mask srvb-flatpak-preinstall.service
+systemctl mask \
+	srvb-flatpak-preinstall.service \
+	bootloader-update.service \
+	ublue-os-media-automount.service
