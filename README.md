@@ -7,4 +7,3 @@
 <p align="center">
   Ein vorkonfiguriertes Fedora-bootc-Image mit Umbriel / Noctalia.
 </p>
-
