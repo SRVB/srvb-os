@@ -50,7 +50,7 @@ jobs:
 
       - name: Build live ISO
         run: |
-          cp -avf installer_system_files disk_config/
+          cp -avf system_files/installer build_files/installer/installer_system_files
           sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/tbx
           sudo env TBOX_FLATPAK_PREINSTALL=0 TBOX_CUSTOMIZE_CAPS=NET_ADMIN \
             ./tacklebox build disk_config/live-iso.json \

@@ -8,7 +8,10 @@
       "image": "ghcr.io/srvb/srvb-os:latest",
       "title": "SRVB OS Live",
       "modes": ["live"],
-      "live_customize": ["live-customize.sh", "live-installer.sh"]
+      "live_customize": [
+        "../build_files/installer/live-customize.sh",
+        "../build_files/installer/live-installer.sh"
+      ]
     }
   ]
 }
