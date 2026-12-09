@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            xorriso mtools squashfs-tools dosfstools xz-utils \
+            xorriso mtools squashfs-tools dosfstools \
             systemd-boot systemd-boot-efi gdisk podman
 
       - name: Build Tacklebox
@@ -65,20 +65,15 @@ jobs:
       - name: Verify live ISO
         run: |
           sudo ./tacklebox verify /mnt/tbx/srvb-os-live.iso
-
-      - name: Compress live ISO
-        run: |
           cd /mnt/tbx
-          xz -9 -T2 --keep --verbose srvb-os-live.iso
-          xz --test srvb-os-live.iso.xz
-          sha256sum srvb-os-live.iso srvb-os-live.iso.xz > SHA256SUMS
+          sha256sum srvb-os-live.iso > SHA256SUMS
 
-      - name: Upload compressed live ISO
+      - name: Upload live ISO
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: srvb-os-live
           path: |
-            /mnt/tbx/srvb-os-live.iso.xz
+            /mnt/tbx/srvb-os-live.iso
             /mnt/tbx/SHA256SUMS
           if-no-files-found: error
           retention-days: 7
