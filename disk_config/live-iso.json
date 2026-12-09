@@ -2,6 +2,7 @@
   "media_name": "SRVB_LIVE",
   "size": "30G",
   "default_boot": "srvb",
+  "kargs": ["console=tty0"],
   "bootable_environments": [
     {
       "id": "srvb",
