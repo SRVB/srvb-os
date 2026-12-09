@@ -23,6 +23,22 @@ live_group=$(id -gn liveuser)
 install -d -o liveuser -g "$live_group" "$noctalia_state_dir"
 install -o liveuser -g "$live_group" /dev/null "$noctalia_state_dir/.setup-complete"
 
+# Pre-seed a blank-password login keyring so GNOME Keyring never prompts in
+# the autologin live session (same approach as Raspberry Pi OS live images).
+keyring_dir="$live_home/.local/share/keyrings"
+install -d -m 700 -o liveuser -g "$live_group" "$live_home/.local" "$live_home/.local/share" "$keyring_dir"
+cat >"$keyring_dir/login.keyring" <<'EOF'
+[keyring]
+display-name=login
+ctime=0
+mtime=0
+lock-on-idle=false
+lock-after=false
+EOF
+printf '%s' login >"$keyring_dir/default"
+chown liveuser:"$live_group" "$keyring_dir/login.keyring" "$keyring_dir/default"
+chmod 600 "$keyring_dir/login.keyring" "$keyring_dir/default"
+
 # Auto-login the live user into Umbriel via greetd.
 awk '
   /^[[:space:]]*\[/ {
