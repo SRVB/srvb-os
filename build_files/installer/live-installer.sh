@@ -22,12 +22,6 @@ flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/fla
 flatpak install --system --noninteractive --assumeyes --bundle "$bundle"
 flatpak info --system org.bootcinstaller.Installer
 
-# Preload apps for the live session and Tuna's Flatpak copy to the target.
-flatpak install --system --noninteractive --assumeyes flathub \
-	org.gnome.TextEditor \
-	app.zen_browser.zen \
-	io.github.kolunmi.Bazaar
-
 cp -avf installer_system_files/. /
 
 if test -e /etc/bootc-installer/live-iso-mode; then
