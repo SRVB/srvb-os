@@ -10,6 +10,8 @@ dnf5 install -y \
 	zram-generator \
 	ublue-os-media-automount-udev \
 	ublue-os-udev-rules \
+	NetworkManager \
+	NetworkManager-wifi \
 	lm_sensors \
 	tuned \
 	tuned-ppd \
