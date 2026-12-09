@@ -28,6 +28,7 @@ dnf5 install -y \
 	langpacks-de \
 	langpacks-en \
 	plymouth \
+	plymouth-plugin-label \
 	plymouth-plugin-script \
 	gnome-keyring \
 	gnome-keyring-pam
@@ -37,4 +38,4 @@ systemctl enable tuned.service
 systemctl enable tuned-ppd.service
 
 chmod 0644 /usr/share/plymouth/themes/srvb/logo.png
-plymouth-set-default-theme -R srvb
+plymouth-set-default-theme srvb

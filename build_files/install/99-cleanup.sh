@@ -9,6 +9,9 @@ dnf5 remove -y \
 
 dnf5 autoremove -y
 
+# Include the final kernel, Plymouth plugins and fonts in the initramfs.
+plymouth-set-default-theme -R srvb
+
 echo "Cleaning package manager caches and temp files..."
 dnf5 clean all
 

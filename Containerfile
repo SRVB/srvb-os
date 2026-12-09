@@ -7,6 +7,9 @@ COPY system_files /system_files
 FROM quay.io/fedora/fedora-bootc:latest
 ARG GPU=AMD
 
+# Fallback for local builds; the template adds a dated version for clean builds.
+LABEL org.opencontainers.image.version="latest"
+
 # MODIFICATIONS
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
