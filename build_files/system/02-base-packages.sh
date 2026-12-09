@@ -12,6 +12,9 @@ dnf5 install -y \
 	ublue-os-udev-rules \
 	NetworkManager \
 	NetworkManager-wifi \
+	bluez \
+	pipewire \
+	wireplumber \
 	lm_sensors \
 	tuned \
 	tuned-ppd \
