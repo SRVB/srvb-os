@@ -6,6 +6,8 @@ COPY system_files/system /system_files
 # Base Image
 FROM quay.io/fedora/fedora-bootc:latest
 ARG GPU=AMD
+# KERNEL=stock keeps the Fedora kernel (debug builds); default installs the OGC kernel.
+ARG KERNEL=ogc
 
 # Fallback for local builds; the template adds a dated version for clean builds.
 LABEL org.opencontainers.image.version="latest"
@@ -30,7 +32,11 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
-    "/ctx/system/03-ogc-kernel.sh"
+    if [ "$KERNEL" = "ogc" ]; then \
+        "/ctx/system/03-ogc-kernel.sh"; \
+    else \
+        echo "KERNEL=$KERNEL: keeping the stock Fedora kernel"; \
+    fi
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
