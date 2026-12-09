@@ -46,7 +46,12 @@ jobs:
 
       - name: Build Tacklebox
         working-directory: tacklebox-src
-        run: go build -o ../tacklebox ./cmd/tacklebox
+        run: |
+          # Live media must allow boot-time kernel-arg edits (nomodeset etc.);
+          # upstream hardcodes "editor no" in the ISO loader.conf.
+          sed -i 's/editor no/editor yes/' internal/target/iso.go
+          grep -q 'editor yes' internal/target/iso.go
+          go build -o ../tacklebox ./cmd/tacklebox
 
       - name: Build live ISO
         run: |
