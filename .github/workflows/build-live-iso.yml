@@ -50,8 +50,9 @@ jobs:
 
       - name: Build live ISO
         run: |
+          cp -avf installer_system_files disk_config/
           sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/tbx
-          sudo env TBOX_FLATPAK_PREINSTALL=0 \
+          sudo env TBOX_FLATPAK_PREINSTALL=0 TBOX_CUSTOMIZE_CAPS=NET_ADMIN \
             ./tacklebox build disk_config/live-iso.json \
             --iso /mnt/tbx/srvb-os-live.iso -b /mnt/tbx
           sudo chown "$(id -u):$(id -g)" /mnt/tbx/srvb-os-live.iso

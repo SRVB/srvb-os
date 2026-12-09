@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SRVB OS installieren
+Comment=SRVB OS aus der Registry auf einen Datenträger installieren
+Exec=flatpak run --env=BOOTC_CUSTOM_RECIPE=/run/host/etc/bootc-installer/recipe.json org.bootcinstaller.Installer
+Icon=/usr/share/plymouth/themes/srvb/logo.png
+Terminal=false
+Categories=System;

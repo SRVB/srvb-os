@@ -1,0 +1,11 @@
+polkit.addRule(function(action, subject) {
+    if (action.id !== "org.freedesktop.policykit.exec" ||
+        subject.user !== "liveuser" || !subject.local || !subject.active) {
+        return;
+    }
+    var program = action.lookup("program");
+    var prefix = "/var/home/liveuser/.var/app/org.bootcinstaller.Installer/cache/bootc-installer/";
+    if (program === prefix + "fisherman") {
+        return polkit.Result.YES;
+    }
+});

@@ -1,0 +1,16 @@
+{
+  "default_image": "ghcr.io/srvb/srvb-os:latest",
+  "images": [
+    {
+      "name": "SRVB OS",
+      "imgref": "ghcr.io/srvb/srvb-os:latest",
+      "desc": "Fedora bootc mit Umbriel und Noctalia",
+      "icon": "/usr/share/plymouth/themes/srvb/logo.png",
+      "bootloader": "grub2",
+      "filesystem": "btrfs",
+      "composefs": false,
+      "needs_user_creation": true,
+      "flatpaks": []
+    }
+  ]
+}

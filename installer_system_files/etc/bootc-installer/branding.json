@@ -1,0 +1,10 @@
+{
+  "name": "SRVB OS",
+  "id": "srvb-os",
+  "vendor": "SRVB",
+  "home_url": "https://github.com/SRVB/srvb-os",
+  "support_url": "https://github.com/SRVB/srvb-os/issues",
+  "logo": "/usr/share/plymouth/themes/srvb/logo.png",
+  "default_hostname": "srvb-os",
+  "default_image": "ghcr.io/srvb/srvb-os:latest"
+}

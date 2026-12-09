@@ -1,0 +1,26 @@
+{
+  "imgref": "ghcr.io/srvb/srvb-os:latest",
+  "hostname": "srvb-os",
+  "bootloader": "grub2",
+  "filesystem": "btrfs",
+  "composeFsBackend": false,
+  "flatpaks": [],
+  "images": [
+    {
+      "name": "SRVB OS",
+      "imgref": "ghcr.io/srvb/srvb-os:latest",
+      "bootloader": "grub2",
+      "filesystem": "btrfs",
+      "composefs": false,
+      "needs_user_creation": true,
+      "flatpaks": []
+    }
+  ],
+  "steps": {
+    "welcome": { "template": "welcome", "protected": true },
+    "conn-check": { "template": "conn-check", "protected": true },
+    "disk": { "template": "disk" },
+    "encryption": { "template": "encryption" },
+    "user": { "template": "user" }
+  }
+}
