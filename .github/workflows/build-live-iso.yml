@@ -3,11 +3,6 @@ name: Build experimental live ISO
 
 on:
   workflow_dispatch:
-    inputs:
-      stock_kernel:
-        description: "Debug: build the ISO from a locally built image with the stock Fedora kernel"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -51,31 +46,14 @@ jobs:
 
       - name: Build Tacklebox
         working-directory: tacklebox-src
-        run: |
-          # Live media must allow boot-time kernel-arg edits (nomodeset etc.);
-          # upstream hardcodes "editor no" in the ISO loader.conf.
-          sed -i 's/editor no/editor yes/' internal/target/iso.go
-          grep -q 'editor yes' internal/target/iso.go
-          go build -o ../tacklebox ./cmd/tacklebox
-
-      - name: Build stock-kernel debug image
-        if: inputs.stock_kernel
-        run: |
-          podman build --build-arg KERNEL=stock \
-            -t localhost/srvb-os:stock-kernel .
-          jq '.bootable_environments[0].image = "localhost/srvb-os:stock-kernel"' \
-            disk_config/live-iso.json > disk_config/live-iso.debug.json
+        run: go build -o ../tacklebox ./cmd/tacklebox
 
       - name: Build live ISO
         run: |
-          recipe=disk_config/live-iso.json
-          if [ "${{ inputs.stock_kernel }}" = "true" ]; then
-            recipe=disk_config/live-iso.debug.json
-          fi
           cp -avf system_files/installer build_files/installer/installer_system_files
           sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/tbx
           sudo env TBOX_FLATPAK_PREINSTALL=0 TBOX_CUSTOMIZE_CAPS=NET_ADMIN \
-            ./tacklebox build "$recipe" \
+            ./tacklebox build disk_config/live-iso.json \
             --iso /mnt/tbx/srvb-os-live.iso -b /mnt/tbx
           sudo chown "$(id -u):$(id -g)" /mnt/tbx/srvb-os-live.iso
 

@@ -3,11 +3,9 @@
 set -euo pipefail
 
 echo "Cleaning up kernel build dependencies..."
-# Stock-kernel debug builds (KERNEL=stock) ship no kernel-devel.
-mapfile -t devel_pkgs < <(rpm -qa 'kernel-devel*')
-if ((${#devel_pkgs[@]})); then
-	dnf5 remove -y "${devel_pkgs[@]}"
-fi
+dnf5 remove -y \
+	kernel-devel \
+	kernel-devel-matched
 
 dnf5 autoremove -y
 
